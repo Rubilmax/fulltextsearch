@@ -183,7 +183,7 @@ class PlatformService {
 		$wrappers = [];
 		foreach ($platforms as $class) {
 			$wrapper = new PlatformWrapper($appId, $class);
-			$wrapper->setVersion($this->appConfig->getAppValueString('installed_version'));
+			$wrapper->setVersion((string)($appInfo['version'] ?? ''));
 			$wrappers[] = $wrapper;
 		}
 

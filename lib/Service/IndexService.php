@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace OCA\FullTextSearch\Service;
 
+use Error;
 use Exception;
 use OCA\FullTextSearch\Exceptions\IndexDoesNotExistException;
+use OCA\FullTextSearch\Exceptions\MissingDocumentException;
 use OCA\FullTextSearch\Exceptions\NotIndexableDocumentException;
 use OCA\FullTextSearch\Exceptions\PlatformTemporaryException;
 use OCA\FullTextSearch\Exceptions\ProviderDoesNotExistException;
@@ -24,6 +26,7 @@ use OCP\FullTextSearch\Model\IIndexDocument;
 use OCP\FullTextSearch\Model\IIndexOptions;
 use OCP\FullTextSearch\Model\IRunner;
 use OCP\FullTextSearch\Service\IIndexService;
+use RuntimeException;
 
 /**
  * Class IndexService
@@ -363,8 +366,10 @@ class IndexService implements IIndexService {
 				if (!$document->hasIndex()) {
 					$document->setIndex($index);
 				}
-			} catch (Exception $e) {
-				/** we do nothing, because we're not sure provider manage the right MissingDocumentException */
+			} catch (MissingDocumentException) {
+				$document = null;
+			} catch (Error $e) {
+				throw new RuntimeException('Error while updating document from provider', 0, $e);
 			}
 		}
 

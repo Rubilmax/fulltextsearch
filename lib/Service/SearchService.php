@@ -114,14 +114,15 @@ class SearchService implements ISearchService {
 	): array {
 		$result = [];
 		foreach ($providers as $provider) {
+			$providerRequest = clone $request;
 			try {
-				$provider->improveSearchRequest($request);
+				$provider->improveSearchRequest($providerRequest);
 			} catch (Throwable $e) {
 				$this->logger->warning('Issue while improving search request for Provider: ' . $provider->getId(), ['exception' => $e]);
 				continue;
 			}
 
-			$searchResult = new SearchResult($request);
+			$searchResult = new SearchResult($providerRequest);
 			$searchResult->setProvider($provider);
 			$searchResult->setPlatform($platform);
 
