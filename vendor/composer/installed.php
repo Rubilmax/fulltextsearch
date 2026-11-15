@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'nextcloud/fulltextsearch',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => '2992b04717c757fbf7b32db7ee580c6cc8b3a9e1',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '09472dc78b637b1d47b94d6f0e4a8218e1a1efcf',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'nextcloud/fulltextsearch' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => '2992b04717c757fbf7b32db7ee580c6cc8b3a9e1',
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '09472dc78b637b1d47b94d6f0e4a8218e1a1efcf',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

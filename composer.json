@@ -36,7 +36,10 @@
       "bamarni/composer-bin-plugin": true
     },
     "platform": {
-      "php": "8.2"
+      "php": "8.3.36"
     }
+  },
+  "require-dev": {
+    "nextcloud/ocp": "dev-stable35"
   }
 }
