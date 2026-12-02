@@ -198,6 +198,29 @@ class IndexesServiceTest extends TestCase {
 		$this->indexesService->getIndex('test.provider', 'doc1', $this->testCollection);
 	}
 
+	public function testResetCollectionResetsEveryDocumentOnlyInThatCollection(): void {
+		$otherCollection = $this->testCollection . '-other';
+		try {
+			foreach (['doc1', 'doc2'] as $documentId) {
+				$index = $this->makeIndex('test.provider', $documentId);
+				$index->setStatus(IIndex::INDEX_OK, true);
+				$this->indexesService->create($index);
+			}
+			$other = new Index('test.provider', 'doc1', $otherCollection);
+			$other->setOwnerId('user1')->setSource('files')->setStatus(IIndex::INDEX_OK, true);
+			$this->indexesService->create($other);
+
+			$this->indexesService->resetCollection($this->testCollection);
+
+			foreach (['doc1', 'doc2'] as $documentId) {
+				$this->assertSame(IIndex::INDEX_FULL, $this->indexesService->getIndex('test.provider', $documentId, $this->testCollection)->getStatus());
+			}
+			$this->assertSame(IIndex::INDEX_OK, $this->indexesService->getIndex('test.provider', 'doc1', $otherCollection)->getStatus());
+		} finally {
+			$this->indexesService->deleteCollection($otherCollection);
+		}
+	}
+
 	public function testOptionsArePersistedCorrectly(): void {
 		$index = $this->makeIndex();
 		$index->addOption('color', 'blue');
