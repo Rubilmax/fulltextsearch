@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c1ced107c50578b9c0d37b8c599e2155",
+    "content-hash": "f43a83d919d393fdf43bdbf3748d7380",
     "packages": [
         {
             "name": "bamarni/composer-bin-plugin",
@@ -67,16 +67,16 @@
     "packages-dev": [
         {
             "name": "nextcloud/ocp",
-            "version": "dev-master",
+            "version": "dev-stable35",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nextcloud-deps/ocp.git",
-                "reference": "c54906e685d02f980927f818fe2b373ffa206001"
+                "reference": "a7babe4273fc6e5c7359e92843ef2613b7555f76"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nextcloud-deps/ocp/zipball/c54906e685d02f980927f818fe2b373ffa206001",
-                "reference": "c54906e685d02f980927f818fe2b373ffa206001",
+                "url": "https://api.github.com/repos/nextcloud-deps/ocp/zipball/a7babe4273fc6e5c7359e92843ef2613b7555f76",
+                "reference": "a7babe4273fc6e5c7359e92843ef2613b7555f76",
                 "shasum": ""
             },
             "require": {
@@ -91,11 +91,10 @@
                 "symfony/polyfill-php85": "^1.41",
                 "symfony/polyfill-php86": "^1.41"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "36.0.0-dev"
+                    "dev-stable35": "35.0.0-dev"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -104,21 +103,20 @@
             ],
             "authors": [
                 {
-                    "name": "Christoph Wurst",
-                    "email": "christoph@winzerhof-wurst.at"
+                    "email": "christoph@winzerhof-wurst.at",
+                    "name": "Christoph Wurst"
                 },
                 {
-                    "name": "Joas Schilling",
-                    "email": "coding@schilljs.com"
+                    "email": "coding@schilljs.com",
+                    "name": "Joas Schilling"
                 }
             ],
             "description": "Composer package containing Nextcloud's public OCP API and the unstable NCU API",
             "support": {
                 "issues": "https://github.com/nextcloud-deps/ocp/issues",
-                "source": "https://github.com/nextcloud-deps/ocp/tree/master"
+                "source": "https://github.com/nextcloud-deps/ocp/tree/stable35"
             },
-            "time": "2026-11-28T05:25:31+00:00",
-            "published-time": "2026-11-28T05:25:36+00:00"
+            "time": "2026-11-06T04:03:15+00:00"
         },
         {
             "name": "psr/clock",
@@ -764,5 +762,5 @@
     "platform-overrides": {
         "php": "8.3.36"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
