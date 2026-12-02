@@ -203,10 +203,6 @@ class ProviderService implements IProviderService {
 					&& $this->serverVersion->getMajorVersion() < (int)$attributes['min-version']) {
 					continue;
 				}
-				if (array_key_exists('max-version', $attributes)
-					&& $this->serverVersion->getMajorVersion() > (int)$attributes['max-version']) {
-					continue;
-				}
 
 				$provider = $provider['@value'];
 			}
@@ -261,6 +257,7 @@ class ProviderService implements IProviderService {
 	 */
 	public function addJavascriptAPI() {
 		Util::addStyle(Application::APP_ID, 'fulltextsearch');
+		Util::addScript(Application::APP_ID, 'jquery-3.7.1.min');
 		Util::addScript(Application::APP_ID, 'fulltextsearch.v1.api');
 		Util::addScript(Application::APP_ID, 'fulltextsearch.v1.settings');
 		Util::addScript(Application::APP_ID, 'fulltextsearch.v1.searchbox');

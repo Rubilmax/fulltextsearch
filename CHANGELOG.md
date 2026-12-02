@@ -4,6 +4,20 @@
 -->
 # Changelog
 
+### 35.0.0
+
+- merge upstream Nextcloud 35 support, including Symfony Console 7 and database API changes
+- bundle the Vue 3 search and settings assets for direct submodule installation
+- preserve provider error isolation and validate the `fulltextsearch:test` delay option
+
+### 34.0.0
+
+- compat nc34 and newer releases
+- fix admin UI without global jQuery
+- fix navigation localization lookup
+- load legacy search UI assets explicitly for Nextcloud 34
+- update static analysis tooling to Nextcloud 34 OCP
+
 ### 32.0.0
 
 - compat nc32
@@ -265,4 +279,3 @@ Command Line Interface:
 ### BETA v0.3.0
 
 - First Beta
-
