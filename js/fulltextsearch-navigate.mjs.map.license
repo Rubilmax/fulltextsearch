@@ -7,8 +7,12 @@ SPDX-FileCopyrightText: David Clark
 SPDX-FileCopyrightText: Evan You
 SPDX-FileCopyrightText: Guillaume Chau <guillaume.b.chau@gmail.com>
 SPDX-FileCopyrightText: Nextcloud GmbH and Nextcloud contributors
+SPDX-FileCopyrightText: atomiks
 
 This file is generated from multiple sources. Included packages:
+- @floating-ui/dom
+	- version: 1.1.1
+	- license: MIT
 - @nextcloud/capabilities
 	- version: 1.2.1
 	- license: GPL-3.0-or-later
@@ -16,7 +20,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 9.14.1
 	- license: AGPL-3.0-or-later
 - @vitejs/plugin-vue
-	- version: 6.0.10
+	- version: 6.0.8
 	- license: MIT
 - @vueuse/core
 	- version: 15.0.0
@@ -25,7 +29,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 15.0.0
 	- license: MIT
 - floating-vue
-	- version: 5.4.0
+	- version: 5.2.2
 	- license: MIT
 - focus-trap
 	- version: 8.2.4
