@@ -43,8 +43,6 @@ use Psr\Container\ContainerExceptionInterface;
 )]
 class Test {
 
-	public const DELAY_STABILIZE_PLATFORM = 3;
-
 	private Runner $runner;
 
 	public function __construct(
@@ -63,9 +61,14 @@ class Test {
 	public function __invoke(
 		IOutput $output,
 		ISignalHandler $signalHandler,
-		#[Option(description: 'change DELAY_STABILIZE_PLATFORM')]
-		int $platformDelay = self::DELAY_STABILIZE_PLATFORM,
+		#[Option(description: 'delay between test steps in seconds')]
+		string $platformDelay = '3',
 	): ExitCode {
+		$delay = filter_var($platformDelay, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+		if ($delay === false) {
+			$output->writeln('platformDelay must be a nonnegative integer');
+			return ExitCode::Invalid;
+		}
 		$this->output($output, '.Testing your current setup:');
 
 		try {
@@ -80,14 +83,14 @@ class Test {
 
 		try {
 			$this->testResetTest($output, $testProvider);
-			$this->pause($output, $platformDelay);
+			$this->pause($output, $delay);
 			$this->testInitIndexing($output, $testPlatform);
 			$this->testIndexingDocuments($output, $testPlatform, $testProvider);
-			$this->pause($output, $platformDelay);
+			$this->pause($output, $delay);
 			$this->testContentLicense($output, $testPlatform);
 			$this->testSearchSimple($output, $testPlatform, $testProvider);
 			$this->testUpdatingDocumentsAccess($output, $testPlatform, $testProvider);
-			$this->pause($output, $platformDelay);
+			$this->pause($output, $delay);
 			$this->testSearchAccess($output, $testPlatform, $testProvider);
 			$this->testSearchShare($output, $testPlatform, $testProvider);
 
