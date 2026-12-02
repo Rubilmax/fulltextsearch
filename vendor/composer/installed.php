@@ -3,7 +3,7 @@
         'name' => 'nextcloud/fulltextsearch',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '1eb4c277e000ae1c3e6b9843a861d8aa5bb9a39a',
+        'reference' => '09472dc78b637b1d47b94d6f0e4a8218e1a1efcf',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'nextcloud/fulltextsearch' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '1eb4c277e000ae1c3e6b9843a861d8aa5bb9a39a',
+            'reference' => '09472dc78b637b1d47b94d6f0e4a8218e1a1efcf',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
