@@ -4,7 +4,7 @@ parameters:
 	level: 4
 	phpVersion:
 		min: 80300
-		max: 80400
+		max: 80500
 	paths:
 		- lib
 		- templates

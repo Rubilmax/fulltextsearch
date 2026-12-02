@@ -16,7 +16,6 @@ use OCA\FullTextSearch\Exceptions\ProviderIsNotCompatibleException;
 use OCA\FullTextSearch\Exceptions\ProviderIsNotUniqueException;
 use OCA\FullTextSearch\Model\ProviderWrapper;
 use OCP\App\IAppManager;
-use OCP\AppFramework\Services\IAppConfig;
 use OCP\FullTextSearch\IFullTextSearchProvider;
 use OCP\FullTextSearch\Service\IProviderService;
 use OCP\Server;
@@ -32,7 +31,6 @@ class ProviderService implements IProviderService {
 
 	public function __construct(
 		private IAppManager $appManager,
-		private readonly IAppConfig $appConfig,
 		private readonly ServerVersion $serverVersion,
 		private LoggerInterface $logger,
 	) {
@@ -80,7 +78,8 @@ class ProviderService implements IProviderService {
 		try {
 			$provider->loadProvider();
 			$wrapper = new ProviderWrapper($appId, $provider);
-			$wrapper->setVersion($this->appConfig->getAppValueString('installed_version'));
+			$appInfo = $this->appManager->getAppInfo($appId);
+			$wrapper->setVersion((string)($appInfo['version'] ?? ''));
 			$this->providers[] = $wrapper;
 		} catch (Exception $e) {
 		}

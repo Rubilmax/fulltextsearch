@@ -11,8 +11,11 @@ namespace OCA\FullTextSearch\Tests\Db;
 
 use OCA\FullTextSearch\Exceptions\IndexDoesNotExistException;
 use OCA\FullTextSearch\Model\Index;
+use OCA\FullTextSearch\Service\ConfigService;
 use OCA\FullTextSearch\Service\IndexesService;
 use OCP\FullTextSearch\Model\IIndex;
+use OCP\IDBConnection;
+use OCP\IL10N;
 use OCP\Server;
 use PHPUnit\Framework\Attributes\Group;
 use Test\TestCase;
@@ -30,6 +33,7 @@ class IndexesServiceTest extends TestCase {
 	protected function tearDown(): void {
 		parent::tearDown();
 		$this->indexesService->deleteCollection($this->testCollection);
+		$this->indexesService->deleteCollection($this->testCollection . '-other');
 	}
 
 	private function makeIndex(string $providerId = 'test.provider', string $documentId = 'doc1'): Index {
@@ -219,6 +223,26 @@ class IndexesServiceTest extends TestCase {
 		} finally {
 			$this->indexesService->deleteCollection($otherCollection);
 		}
+	}
+
+	public function testResetCollectionUsesInternalCollectionWhenEmpty(): void {
+		$configService = $this->createMock(ConfigService::class);
+		$configService->expects($this->once())
+			->method('getInternalCollection')
+			->willReturn($this->testCollection);
+		$indexesService = new IndexesService(
+			$this->createMock(IL10N::class),
+			Server::get(IDBConnection::class),
+			$configService,
+		);
+		$index = $this->makeIndex();
+		$index->setStatus(IIndex::INDEX_OK, true);
+		$this->indexesService->create($index);
+
+		$indexesService->resetCollection('');
+
+		$index = $this->indexesService->getIndex('test.provider', 'doc1', $this->testCollection);
+		$this->assertSame(IIndex::INDEX_FULL, $index->getStatus());
 	}
 
 	public function testOptionsArePersistedCorrectly(): void {
